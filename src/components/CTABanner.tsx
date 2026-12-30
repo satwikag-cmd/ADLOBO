@@ -10,7 +10,7 @@ export function CTABanner() {
             Ready to discuss your next campaign?
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#525866]">
-            Get in touch with ADLOBO Media Private Limited for media buying, search, social, mobile, lead generation, or affiliate partnerships.
+            Get in touch with Adlobo for media buying, search, social, mobile, lead generation, or affiliate partnerships.
           </p>
         </div>
 

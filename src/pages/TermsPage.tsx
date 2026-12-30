@@ -22,13 +22,13 @@ export function TermsPage() {
               Terms &amp; Conditions
             </h1>
             <p className="mt-2 text-xs font-mono text-[#4B5563]">
-              Last updated: December 30, 2026 · ADLOBO Media Private Limited
+              Last updated: December 30, 2026 · Adlobo
             </p>
           </div>
 
           <div className="space-y-5 text-sm sm:text-base text-[#4B5563] leading-relaxed">
             <p>
-              By accessing this website operated by ADLOBO Media Private Limited, you agree to comply with these Terms &amp; Conditions and all applicable laws and regulations.
+              By accessing this website operated by Adlobo, you agree to comply with these Terms &amp; Conditions and all applicable laws and regulations.
             </p>
 
             <div>
@@ -36,7 +36,7 @@ export function TermsPage() {
                 1. Services &amp; Engagement
               </h2>
               <p>
-                ADLOBO provides digital and performance marketing services including Social Media Marketing, Media Buying, Mobile Advertising, Lead Generation, and Affiliate Marketing. Specific campaign deliverables, KPIs, and commercial terms are governed by separate Insertion Orders (IOs) or Master Service Agreements (MSAs).
+                Adlobo provides digital and performance marketing services including Social Media Marketing, Search Advertising, Mobile Advertising, and Affiliate Marketing. Specific campaign deliverables, KPIs, and commercial terms are governed by separate Insertion Orders (IOs) or Master Service Agreements (MSAs).
               </p>
             </div>
 
@@ -54,7 +54,7 @@ export function TermsPage() {
                 3. Intellectual Property
               </h2>
               <p>
-                All trademarks, logos, brand marks, and website content displayed on this site are the property of ADLOBO Media Private Limited or their respective owners and may not be reproduced without prior written consent.
+                All trademarks, logos, brand marks, and website content displayed on this site are the property of Adlobo or their respective owners and may not be reproduced without prior written consent.
               </p>
             </div>
 

@@ -39,7 +39,7 @@ export function ContactUsPage() {
             </h1>
             <p className="mt-4 text-sm sm:text-base text-[#4B5563] leading-relaxed">
               Have a question or want to discuss a campaign with{' '}
-              <span className="font-semibold text-[#111214]">ADLOBO Media Private Limited</span>?
+              <span className="font-semibold text-[#111214]">Adlobo</span>?
               Send us a message and our team will get back to you shortly.
             </p>
 
@@ -63,7 +63,7 @@ export function ContactUsPage() {
                 <div>
                   <div className="text-xs font-medium text-[#4B5563]">Office</div>
                   <div className="text-sm font-semibold text-[#111214]">
-                    ADLOBO Media Private Limited · India
+                    Adlobo · India
                   </div>
                 </div>
               </div>

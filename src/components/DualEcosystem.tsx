@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check } from 'lucide-react';
-import { VERTICALS } from '../data/services';
 
 export function DualEcosystem() {
   const [audience, setAudience] = useState<'advertisers' | 'publishers'>('advertisers');
@@ -62,7 +61,7 @@ export function DualEcosystem() {
                   {(isAdvertiser
                     ? [
                         'Outcome-driven pricing across CPA, CPL, CPI, and ROAS',
-                        'MMP & S2S attribution integration (AppsFlyer, Adjust, Branch)',
+                        'Clean MMP & S2S attribution integration',
                         'Strict brand-safety and real-time anti-fraud filtering',
                       ]
                     : [
@@ -217,36 +216,11 @@ export function DualEcosystem() {
                 {/* Crisp Wolf Mark centered inside the SVG hub */}
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                   <div className="w-9 h-9 rounded-full bg-white p-1.5 flex items-center justify-center shadow-md">
-                    <img src="/favicon.png" alt="ADLOBO" className="w-full h-full object-contain" />
+                    <img src="/favicon.png" alt="Adlobo" className="w-full h-full object-contain" />
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Borderless Verticals Section */}
-      <section id="verticals" className="py-20 sm:py-24 bg-white border-b border-[#ECEEF1]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-2xl mb-12">
-            <h2 className="text-2xl sm:text-4xl font-bold text-[#111214]">
-              Industries we scale
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#525866]">
-              Dedicated acquisition strategies tailored to high-growth verticals.
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
-            {VERTICALS.map((v) => (
-              <div key={v.title} className="border-t-2 border-[#111214] pt-4">
-                <h3 className="font-display font-bold text-base text-[#111214] mb-2">
-                  {v.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#525866] leading-relaxed">{v.desc}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>

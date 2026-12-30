@@ -22,13 +22,13 @@ export function PrivacyPolicyPage() {
               Privacy Policy
             </h1>
             <p className="mt-2 text-xs font-mono text-[#4B5563]">
-              Last updated: December 30, 2026 · ADLOBO Media Private Limited
+              Last updated: December 30, 2026 · Adlobo
             </p>
           </div>
 
           <div className="space-y-5 text-sm sm:text-base text-[#4B5563] leading-relaxed">
             <p>
-              ADLOBO Media Private Limited (&ldquo;ADLOBO&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) respects your privacy and is committed to protecting personal and business information shared through our website and marketing services.
+              Adlobo (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) respects your privacy and is committed to protecting personal and business information shared through our website and marketing services.
             </p>
 
             <div>

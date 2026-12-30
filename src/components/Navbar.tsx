@@ -5,8 +5,8 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Services', href: '/#services' },
+  { label: 'How We Differ', href: '/#how-we-differ' },
   { label: 'Partners', href: '/#partners' },
-  { label: 'Verticals', href: '/#verticals' },
   { label: 'Contact Us', href: '/contact-us', isRoute: true },
 ];
 
@@ -40,7 +40,7 @@ export function Navbar() {
         <Link to="/" className="flex items-center gap-2.5 group focus:outline-none">
           <img
             src="/adlobo-logo.jpg"
-            alt="ADLOBO Media Private Limited"
+            alt="Adlobo"
             className="h-8 sm:h-9 w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.02]"
           />
         </Link>
