@@ -1,149 +1,199 @@
-import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Search, Smartphone, Share2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Search, Smartphone, Share2, CheckCircle2 } from 'lucide-react';
+
+const PREVIEW_TABS = [
+  {
+    id: 'social',
+    label: 'Social Media',
+    icon: Share2,
+    badge: 'Meta · LinkedIn · YouTube',
+    headline: 'Scroll-Stopping Creative',
+    sub: 'Full-funnel video & static hooks engineered for thumb-stop and direct conversion.',
+    cta: 'Shop Collection',
+    tag: 'D2C & Brand Scale',
+  },
+  {
+    id: 'search',
+    label: 'Search Ads',
+    icon: Search,
+    badge: 'Google · Bing · Shopping',
+    headline: 'High-Intent Capture',
+    sub: 'Exact-match keyword bidding that puts your offer first at the moment of purchase.',
+    cta: 'Get Instant Quote',
+    tag: 'FinTech & B2B LeadGen',
+  },
+  {
+    id: 'mobile',
+    label: 'Mobile App',
+    icon: Smartphone,
+    badge: 'In-App · OEM · MMP',
+    headline: 'High-LTV User Acquisition',
+    sub: 'Fraud-filtered installs and post-install event optimization via AppsFlyer & Adjust.',
+    cta: 'Install App',
+    tag: 'Apps & Gaming',
+  },
+];
+
+const TICKER_ITEMS = [
+  'SOCIAL MEDIA MARKETING',
+  'MEDIA BUYING',
+  'MOBILE ADVERTISING',
+  'LEAD GENERATION',
+  'AFFILIATE MARKETING',
+  'SEARCH ADVERTISING',
+];
 
 export function Hero() {
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % PREVIEW_TABS.length);
+    }, 3800);
+    return () => clearInterval(timer);
+  }, []);
+
+  const current = PREVIEW_TABS[activeIdx];
+  const ActiveIcon = current.icon;
+
   return (
-    <section id="top" className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 bg-white overflow-hidden">
-      {/* Subtle radial ambient warmth */}
-      <div
-        className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[900px] h-[480px] rounded-full opacity-[0.045] blur-3xl"
-        style={{ background: 'radial-gradient(circle, #D60618 0%, transparent 70%)' }}
-      />
+    <section id="top" className="relative pt-28 sm:pt-36 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 pb-16 sm:pb-24">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left: Bold Editorial Statement */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-7"
+          >
+            <h1 className="text-4xl sm:text-6xl lg:text-[62px] font-bold text-[#111214] leading-[1.05] tracking-[-0.035em]">
+              Where ambitious brands meet{' '}
+              <span className="text-[#D60618]">measurable</span> demand.
+            </h1>
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 relative">
-        {/* Centered Editorial Statement */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className="max-w-3xl mx-auto text-center"
-        >
-          <h1 className="text-4xl sm:text-6xl lg:text-[64px] font-bold text-[#111214] leading-[1.06] tracking-[-0.035em]">
-            Where ambitious brands meet{' '}
-            <span className="text-[#D60618]">measurable</span> demand.
-          </h1>
-
-          <p className="mt-6 text-base sm:text-xl text-[#525866] leading-relaxed max-w-2xl mx-auto">
-            ADLOBO Media Private Limited connects advertisers and publishers across social, search, mobile, programmatic media buying, lead generation, and affiliate marketing.
-          </p>
-
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-            <Link
-              to="/contact-us"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-[#111214] hover:bg-[#D60618] text-white font-medium text-sm transition-colors duration-200"
-            >
-              Partner With Us
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-
-            <a
-              href="#services"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-white hover:bg-[#F8F8F9] text-[#111214] font-medium text-sm border border-[#D1D5DB] transition-colors"
-            >
-              Explore Services
-              <ArrowRight className="w-4 h-4 text-[#525866]" />
-            </a>
-          </div>
-        </motion.div>
-
-        {/* Asymmetric Visual Media Composition (Real Channel Previews, Zero Fake Stats) */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.15 }}
-          className="mt-16 sm:mt-20 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
-        >
-          {/* Left Tile: Search & Intent Frame */}
-          <div className="md:col-span-4 bg-[#F8F8F9] rounded-lg p-6 border border-[#ECEEF1]">
-            <div className="flex items-center gap-2.5 text-xs font-medium text-[#525866] mb-4">
-              <Search className="w-4 h-4 text-[#D60618]" />
-              <span>Search &amp; Intent Capture</span>
-            </div>
-            <div className="bg-white rounded-md p-4 border border-[#E5E7EB] space-y-2.5">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#111214] text-white">
-                  Ad
-                </span>
-                <div className="h-2.5 w-36 rounded bg-[#111214]/15" />
-              </div>
-              <div className="h-3 w-4/5 rounded bg-[#111214]/80" />
-              <div className="h-2 w-full rounded bg-[#525866]/20" />
-              <div className="h-2 w-2/3 rounded bg-[#525866]/20" />
-            </div>
-            <p className="mt-4 text-xs text-[#525866] leading-relaxed">
-              High-intent keyword bidding with ad-to-landing-page relevance.
+            <p className="mt-6 text-base sm:text-lg text-[#525866] leading-relaxed max-w-xl">
+              ADLOBO Media Private Limited drives scalable customer acquisition across social, search, mobile, programmatic media buying, lead generation, and affiliate networks.
             </p>
-          </div>
 
-          {/* Center Elevated Frame: Brand Mark + Mobile & Social Feed */}
-          <div className="md:col-span-4 bg-[#111214] text-white rounded-lg p-7 relative overflow-hidden">
-            {/* Subtle halftone-inspired dot pattern */}
-            <div
-              className="pointer-events-none absolute inset-0 opacity-15"
-              style={{
-                backgroundImage: 'radial-gradient(#FFFFFF 1px, transparent 1px)',
-                backgroundSize: '16px 16px',
-              }}
-            />
-            <div className="relative flex items-center justify-between mb-6">
-              <div className="w-10 h-10 rounded-md bg-white p-1.5 flex items-center justify-center">
-                <img src="/favicon.png" alt="ADLOBO" className="w-full h-full object-contain" />
-              </div>
-              <div className="flex items-center gap-1.5 text-xs text-white/70">
-                <Smartphone className="w-4 h-4 text-[#D60618]" />
-                <span>Mobile &amp; In-App</span>
-              </div>
-            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <Link
+                to="/contact-us"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-[#111214] hover:bg-[#D60618] text-white font-medium text-sm transition-colors duration-200"
+              >
+                Partner With Us
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
 
-            <div className="relative bg-white/10 backdrop-blur-xs rounded-md p-4 border border-white/10">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-full bg-[#D60618]" />
-                  <div className="h-2.5 w-20 rounded bg-white/60" />
-                </div>
-                <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-white text-[#111214]">
-                  Install
-                </span>
-              </div>
-              <div className="h-20 rounded bg-gradient-to-br from-white/15 to-white/5 flex items-center justify-center">
-                <div className="w-8 h-8 rounded-full bg-[#D60618]/90 flex items-center justify-center">
-                  <div className="w-0 h-0 border-t-[5px] border-t-transparent border-l-[9px] border-l-white border-b-[5px] border-b-transparent ml-0.5" />
-                </div>
-              </div>
+              <a
+                href="#services"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-white hover:bg-[#F8F8F9] text-[#111214] font-medium text-sm border border-[#D1D5DB] transition-colors"
+              >
+                Explore Services
+                <ArrowRight className="w-4 h-4 text-[#525866]" />
+              </a>
             </div>
+          </motion.div>
 
-            <p className="relative mt-5 text-xs text-white/70 leading-relaxed">
-              MMP-verified user acquisition across in-app, OEM, and programmatic mobile inventory.
-            </p>
-          </div>
+          {/* Right: Interactive Live Channel Showcase */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.12 }}
+            className="lg:col-span-5"
+          >
+            <div className="bg-[#111214] text-white rounded-lg p-6 sm:p-7 relative overflow-hidden shadow-xl">
+              {/* Subtle ambient glow */}
+              <div
+                className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full opacity-25 blur-3xl"
+                style={{ background: '#D60618' }}
+              />
 
-          {/* Right Tile: Social & Native Creative Frame */}
-          <div className="md:col-span-4 bg-[#F8F8F9] rounded-lg p-6 border border-[#ECEEF1]">
-            <div className="flex items-center gap-2.5 text-xs font-medium text-[#525866] mb-4">
-              <Share2 className="w-4 h-4 text-[#D60618]" />
-              <span>Social &amp; Native Creative</span>
-            </div>
-            <div className="bg-white rounded-md p-4 border border-[#E5E7EB] space-y-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-full bg-[#111214]" />
-                <div className="space-y-1">
-                  <div className="h-2.5 w-24 rounded bg-[#111214]/75" />
-                  <div className="h-2 w-14 rounded bg-[#525866]/25" />
-                </div>
+              {/* Interactive Channel Switcher Pills */}
+              <div className="relative flex items-center gap-1.5 p-1 rounded-md bg-white/10 mb-6">
+                {PREVIEW_TABS.map((tab, i) => {
+                  const Icon = tab.icon;
+                  const active = i === activeIdx;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveIdx(i)}
+                      className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded text-xs font-medium transition-all focus:outline-none ${
+                        active
+                          ? 'bg-white text-[#111214]'
+                          : 'text-white/70 hover:text-white'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
               </div>
-              <div className="h-14 rounded bg-[#F3F4F6] border border-[#E5E7EB] flex items-center px-3 justify-between">
-                <div className="h-2.5 w-28 rounded bg-[#111214]/20" />
-                <div className="px-2.5 py-1 rounded bg-[#D60618] text-[10px] font-medium text-white">
-                  Learn More
-                </div>
-              </div>
+
+              {/* Animated Live Ad Card */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.25 }}
+                  className="relative bg-white text-[#111214] rounded-md p-5"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded bg-[#111214] text-white flex items-center justify-center">
+                        <ActiveIcon className="w-4 h-4 text-[#D60618]" />
+                      </div>
+                      <div>
+                        <div className="text-xs font-bold text-[#111214]">{current.tag}</div>
+                        <div className="text-[11px] text-[#525866]">{current.badge}</div>
+                      </div>
+                    </div>
+                    <span className="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded bg-[#D60618]/10 text-[#D60618]">
+                      Sponsored
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-lg font-bold text-[#111214]">
+                    {current.headline}
+                  </h3>
+                  <p className="mt-1.5 text-xs sm:text-sm text-[#525866] leading-relaxed">
+                    {current.sub}
+                  </p>
+
+                  <div className="mt-5 pt-4 border-t border-[#ECEEF1] flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      Verified Attribution
+                    </span>
+                    <span className="px-3.5 py-1.5 rounded bg-[#111214] text-white text-xs font-semibold">
+                      {current.cta}
+                    </span>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
-            <p className="mt-4 text-xs text-[#525866] leading-relaxed">
-              Creative-led campaigns across Meta, LinkedIn, YouTube, and native publisher feeds.
-            </p>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Crisp Kinetic Capability Ticker */}
+      <div className="border-y border-[#E5E7EB] bg-[#F8F8F9] py-3.5 overflow-hidden">
+        <div className="animate-marquee flex items-center gap-10 whitespace-nowrap">
+          {[...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
+            <div key={`${item}-${idx}`} className="flex items-center gap-10">
+              <span className="font-display text-xs sm:text-sm font-bold tracking-wider text-[#111214]">
+                {item}
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D60618]" />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
