@@ -1,19 +1,20 @@
 import { Hero } from '../components/Hero';
-import { ServicesShowcase } from '../components/ServicesShowcase';
 import { HowWeDiffer } from '../components/HowWeDiffer';
-import { WhyAdlobo } from '../components/WhyAdlobo';
-import { DualEcosystem } from '../components/DualEcosystem';
+import { ServicesShowcase } from '../components/ServicesShowcase';
+import { GrowthArchitecture } from '../components/GrowthArchitecture';
 import { CTABanner } from '../components/CTABanner';
 
 export function HomePage() {
   return (
     <>
       <Hero />
-      <ServicesShowcase />
       <HowWeDiffer />
-      <WhyAdlobo />
-      <DualEcosystem />
-      <CTABanner />
+      <ServicesShowcase />
+      {/* Curtain-layered finale: CTABanner slides over sticky GrowthArchitecture */}
+      <div className="relative">
+        <GrowthArchitecture />
+        <CTABanner />
+      </div>
     </>
   );
 }

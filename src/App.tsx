@@ -30,9 +30,9 @@ export function App() {
     <BrowserRouter>
       <ScrollToTop />
       <CustomCursor />
-      <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#111214]">
+      <div className="min-h-screen flex flex-col bg-[#111214] text-[#111214]">
         <Navbar />
-        <main className="flex-1">
+        <main className="flex-1 relative z-[2] bg-white shadow-[0_40px_90px_rgba(0,0,0,0.5)]">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/contact-us" element={<ContactUsPage />} />

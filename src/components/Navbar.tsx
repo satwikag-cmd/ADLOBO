@@ -27,8 +27,8 @@ export function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/90 backdrop-blur-md border-b border-black/[0.06] shadow-[0_4px_20px_-4px_rgba(17,18,20,0.06)] py-3'
-          : 'bg-transparent py-5'
+          ? 'bg-white/95 backdrop-blur-md border-b border-black/[0.06] shadow-[0_4px_20px_-4px_rgba(17,18,20,0.06)] py-3'
+          : 'bg-white/90 backdrop-blur-sm py-5'
       }`}
     >
       <motion.div
@@ -76,9 +76,9 @@ export function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           <Link
             to="/contact-us"
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-md bg-[#111214] text-white text-sm font-medium hover:bg-[#D60618] transition-colors duration-200"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#111214] text-white text-sm font-display font-bold hover:bg-[#D60618] transition-colors duration-200"
           >
-            Start a Campaign
+            Let’s Talk
             <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
