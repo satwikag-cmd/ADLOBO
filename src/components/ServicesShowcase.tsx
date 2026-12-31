@@ -114,10 +114,10 @@ export function ServicesShowcase() {
                     >
                       <div className="flex items-center justify-between mb-6">
                         <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#D60618]">
-                          {service.number} · {service.models.join(' / ')}
+                          {service.number} · {service.shortLabel}
                         </span>
                         <span className="px-3 py-1 rounded-sm bg-[#F5F5F7] font-mono text-[11px] font-semibold uppercase tracking-wider text-[#111214]">
-                          {service.outcomeMetric.value} {service.outcomeMetric.label}
+                          {service.outcomeMetric.value}
                         </span>
                       </div>
 
@@ -159,17 +159,22 @@ export function ServicesShowcase() {
 
       {/* Mobile / Tablet Clean Horizontal Swipe Track */}
       <div className="lg:hidden py-20 px-5 sm:px-8">
-        <div className="max-w-3xl mx-auto mb-10">
-          <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#D60618]">
-            Services
+        <div className="max-w-3xl mx-auto mb-10 flex items-end justify-between gap-4">
+          <div>
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#D60618]">
+              Services
+            </span>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#111214] leading-[1.05] tracking-[-0.03em]">
+              Four channels.{' '}
+              <span className="font-serif italic font-normal text-[#D60618]">
+                Built
+              </span>{' '}
+              to convert.
+            </h2>
+          </div>
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#525866] shrink-0">
+            Swipe →
           </span>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#111214] leading-[1.05] tracking-[-0.03em]">
-            Four channels.{' '}
-            <span className="font-serif italic font-normal text-[#D60618]">
-              Built
-            </span>{' '}
-            to convert.
-          </h2>
         </div>
 
         <div className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 no-scrollbar">

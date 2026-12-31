@@ -16,11 +16,11 @@ const TRACKS: Record<'brands' | 'partners', TrackConfig> = {
   brands: {
     label: 'For Advertisers & Brands',
     description:
-      'Scale customer acquisition across social, search, mobile, and e-commerce with full attribution transparency and zero wasted spend.',
+      'Grow your customer base across social, search, mobile, and e-commerce with clear reporting and measurable results.',
     points: [
-      'Outcome-driven pricing across CPA, CPL, CPI, and ROAS',
-      'Clean MMP & S2S attribution integration',
-      'Strict brand-safety and verified conversion tracking',
+      'Results-driven campaigns built around real sales and leads',
+      'Clear tracking across every channel and customer journey',
+      'Brand-safe placements with transparent campaign reporting',
     ],
     cta: 'Partner as an Advertiser',
     inputs: ['Social & Search', 'Media Buying', 'Mobile & E-com'],
@@ -29,15 +29,15 @@ const TRACKS: Record<'brands' | 'partners', TrackConfig> = {
   partners: {
     label: 'For Publishers & Media Partners',
     description:
-      'Monetize high-intent traffic with direct advertiser campaigns, real-time conversion postbacks, and reliable payout cycles.',
+      'Connect your traffic with trusted brand campaigns, clear conversion tracking, and dependable payout cycles.',
     points: [
-      'Direct brand offers across Social, Search, Mobile & D2C',
-      'Real-time S2S postback tracking with transparent reporting',
-      'Dedicated partner support and dependable payouts',
+      'Direct brand campaigns across Social, Search, Mobile & E-commerce',
+      'Real-time tracking with transparent performance reporting',
+      'Dedicated partner support and reliable payouts',
     ],
     cta: 'Join as a Media Partner',
-    inputs: ['Search & Social', 'In-App Traffic', 'Direct Media'],
-    outputs: ['Verified CPA', 'S2S Postbacks', 'Reliable Payouts'],
+    inputs: ['Search & Social', 'Mobile Traffic', 'Direct Media'],
+    outputs: ['Qualified Leads', 'Clear Tracking', 'Reliable Payouts'],
   },
 };
 

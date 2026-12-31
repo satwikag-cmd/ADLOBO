@@ -60,14 +60,12 @@ function CursorReactiveLine({
           const dist = Math.hypot(pointerRef.current.x - cx, pointerRef.current.y - cy);
 
           if (dist < radius) {
-            // Smooth cosine falloff for an organic wave feel
             influence = Math.cos(((dist / radius) * Math.PI) / 2);
             targetY = -9 * influence;
             targetScale = 1 + 0.14 * influence;
           }
         }
 
-        // Smooth exponential lerp
         state[idx].y += (targetY - state[idx].y) * 0.18;
         state[idx].scale += (targetScale - state[idx].scale) * 0.18;
 
@@ -91,7 +89,6 @@ function CursorReactiveLine({
     };
   }, [activeColor, baseColor]);
 
-  // Split into words and characters so highlightWord keeps its crimson accent
   const tokens = text.split(' ');
   let charIndex = 0;
 
@@ -129,43 +126,80 @@ function CursorReactiveLine({
 }
 
 /**
- * Light-mode Editorial Hero:
- * - Left: Single-line, center-aligned editorial headline (#4) where every letter
- *   reacts smoothly to cursor proximity + concise copy + CTA
- * - Right: Crisp, edge-bleeding flat-vector caliper & dollar-target illustration
+ * Light-mode Centered Editorial Hero with subtle full-bleed architectural background.
  */
 export function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-screen flex items-center pt-28 sm:pt-32 pb-16 sm:pb-20 bg-white text-[#111214] overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center pt-28 sm:pt-32 pb-16 sm:pb-20 bg-white text-[#111214] overflow-hidden"
     >
-      {/* Right-Side Edge-Bleeding Flat-Vector Illustration (No Box, No Border) */}
-      <motion.div
+      {/* Subtle Full-Bleed Architectural Background */}
+      <div
         aria-hidden="true"
-        initial={{ opacity: 0, x: 24 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.55, ease: 'easeOut' }}
-        className="pointer-events-none hidden lg:flex items-end justify-end absolute inset-y-0 right-0 w-[68%] xl:w-[64%] select-none"
+        className="pointer-events-none absolute inset-0 overflow-hidden select-none"
       >
-        <motion.img
-          src="/hero-editorial-vector.jpg"
-          alt=""
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-full max-w-[1000px] h-auto object-contain mix-blend-multiply -translate-x-[5%] -translate-y-[4%]"
+        {/* Soft faint architectural grid */}
+        <div
+          className="absolute inset-0 opacity-[0.45]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(17,18,20,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(17,18,20,0.035) 1px, transparent 1px)',
+            backgroundSize: '72px 72px',
+          }}
         />
-      </motion.div>
 
-      {/* Left-Center Editorial Statement (Single-line headline, centered in left stage) */}
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
+        {/* Full-bleed transparent rising growth architecture across the background */}
+        <motion.div
+          animate={{ y: [0, -6, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute inset-0 flex items-end justify-center opacity-[0.08]"
+        >
+          <svg
+            viewBox="0 0 1440 760"
+            preserveAspectRatio="xMidYMax slice"
+            className="w-full h-full"
+          >
+            {/* Full-width rising architectural pillars spanning edge to edge */}
+            <rect x="60" y="540" width="140" height="240" rx="10" fill="#94A3B8" />
+            <rect x="250" y="460" width="140" height="320" rx="10" fill="#111214" />
+            <rect x="440" y="380" width="140" height="400" rx="10" fill="#94A3B8" />
+            <rect x="630" y="290" width="140" height="490" rx="10" fill="#111214" />
+            <rect x="820" y="210" width="140" height="570" rx="10" fill="#94A3B8" />
+            <rect x="1010" y="130" width="140" height="650" rx="10" fill="#111214" />
+            <rect x="1200" y="60" width="160" height="720" rx="10" fill="#94A3B8" />
+            <rect x="1332" y="60" width="28" height="720" rx="6" fill="#D60618" />
+
+            {/* Full-width sweeping upward crimson growth curve */}
+            <path
+              d="M 40 600 Q 720 520 1340 110"
+              fill="none"
+              stroke="#D60618"
+              strokeWidth="12"
+              strokeLinecap="round"
+            />
+          </svg>
+        </motion.div>
+
+        {/* Soft radial white vignette keeping center headline ultra-crisp */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 60% at 50% 48%, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.3) 65%, rgba(255,255,255,0) 100%)',
+          }}
+        />
+      </div>
+
+      {/* Centered Editorial Stage */}
+      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 w-full flex flex-col items-center text-center">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="w-full lg:w-[54%] flex flex-col items-center text-center"
+          className="flex flex-col items-center text-center"
         >
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-[48px] xl:text-[54px] font-bold uppercase leading-[1.02] tracking-[-0.03em] lg:whitespace-nowrap cursor-default">
+          <h1 className="font-display text-3xl sm:text-5xl lg:text-[60px] xl:text-[68px] font-bold uppercase leading-[1.02] tracking-[-0.03em] cursor-default">
             <CursorReactiveLine
               text="BUILT FOR BRANDS"
               baseColor="#525866"
@@ -177,15 +211,15 @@ export function Hero() {
               highlightWord="every"
               baseColor="#111214"
               activeColor="#D60618"
-              className="block mt-2 font-serif italic font-normal lowercase text-4xl sm:text-5xl lg:text-[50px] xl:text-[56px] tracking-[-0.02em] lg:whitespace-nowrap"
+              className="block mt-2 font-serif italic font-normal lowercase text-4xl sm:text-5xl lg:text-[62px] xl:text-[72px] tracking-[-0.02em]"
             />
           </h1>
 
-          <p className="mt-6 text-base sm:text-lg text-[#525866] leading-relaxed max-w-lg">
-            Adlobo partners with ambitious brands to scale media buying, lead generation, performance marketing, and e-commerce with measurable unit economics.
+          <p className="mt-7 text-base sm:text-xl text-[#525866] leading-relaxed max-w-2xl">
+            Adlobo works with growing brands to deliver results-driven media buying, lead generation, performance marketing, and e-commerce campaigns across digital channels.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <Magnetic>
               <Link
                 to="/contact-us"
@@ -205,15 +239,6 @@ export function Hero() {
             </a>
           </div>
         </motion.div>
-
-        {/* Mobile/Tablet Illustration */}
-        <div className="mt-10 lg:hidden flex justify-end">
-          <img
-            src="/hero-editorial-vector.jpg"
-            alt="Precision measurement of brand growth"
-            className="w-full max-w-[460px] h-auto object-contain mix-blend-multiply"
-          />
-        </div>
       </div>
     </section>
   );

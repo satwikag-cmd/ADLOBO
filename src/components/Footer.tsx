@@ -16,7 +16,7 @@ export function Footer() {
             </span>
 
             <p className="mt-4 text-sm sm:text-base text-white/70 leading-relaxed max-w-sm">
-              Disciplined media buying, verified lead generation, performance marketing, and e-commerce growth engineered around unit economics.
+              Performance marketing, media buying, lead generation, and e-commerce growth built around real results.
             </p>
 
             <div className="mt-7">

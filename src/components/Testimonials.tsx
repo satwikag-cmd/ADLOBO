@@ -10,21 +10,21 @@ interface TestimonialItem {
 const TESTIMONIALS: TestimonialItem[] = [
   {
     quote:
-      'Adlobo rebuilt our paid social and search structure around contribution margin instead of surface-level clicks. We scaled our acquisition budget cleanly while keeping unit economics intact.',
+      'Adlobo helped us focus our social and search campaigns on real customer orders instead of surface-level clicks. We grew our reach steadily while keeping costs under control.',
     name: 'Rohan Mehta',
     role: 'Head of Growth',
     avatar: '/avatar-1.jpg',
   },
   {
     quote:
-      'Their lead generation flow plugged straight into our CRM with intent verification. Our sales team stopped chasing cold submissions and started closing real pipeline.',
+      'Their lead generation campaigns brought genuine prospects straight to our sales team. We spent less time filtering cold inquiries and more time closing real business.',
     name: 'Elena Vance',
     role: 'VP of Marketing',
     avatar: '/avatar-2.jpg',
   },
   {
     quote:
-      'Most partners optimize for cheap installs. Adlobo focused on post-install events and clean MMP attribution from day one, turning mobile into our strongest acquisition channel.',
+      'Most teams focus only on app downloads. Adlobo helped us attract users who actually sign up, stay active, and become long-term customers.',
     name: 'Daniel Park',
     role: 'Director of User Acquisition',
     avatar: '/avatar-3.jpg',
