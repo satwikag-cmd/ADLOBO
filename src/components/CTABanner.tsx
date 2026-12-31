@@ -3,7 +3,7 @@ import { ChevronRight } from 'lucide-react';
 
 export function CTABanner() {
   return (
-    <section className="relative z-[2] bg-white py-16 sm:py-24 shadow-[0_-24px_60px_rgba(0,0,0,0.45)] border-t border-black/10">
+    <section className="relative z-[2] bg-white py-16 sm:py-20">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="bg-gradient-to-r from-[#D60618] to-[#a80412] text-white p-10 sm:p-16 lg:p-20 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
           <div className="max-w-2xl">
